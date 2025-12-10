@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Официально-деловой стиль речи</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-soft: #0f1724;
+      --card: #161b22;
+      --card-soft: #1b2230;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+      --accent-light: #1f6feb;
+      --accent-soft: rgba(47, 129, 247, 0.12);
+      --border-subtle: rgba(240, 246, 252, 0.06);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow-soft: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #111827 0, #020617 60%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Навбар */
+
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(
+        90deg,
+        rgba(13, 17, 23, 0.95),
+        rgba(13, 17, 23, 0.8)
+      );
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .top-nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 14px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      border-color: var(--border-subtle);
+      background: rgba(22, 27, 34, 0.8);
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* Хедер */
+
+    header {
+      padding: 120px 20px 80px;
+      text-align: center;
+      background:
+        linear-gradient(160deg, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.7)),
+        url('https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1400');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      box-shadow: var(--shadow-soft);
+    }
+
+    header .inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.03em;
+    }
+
+    header p {
+      font-size: 18px;
+      opacity: 0.94;
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+
+    .header-meta {
+      display: inline-flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #d0d7de;
+    }
+
+    .tag-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(240, 246, 252, 0.2);
+      background: rgba(22, 27, 34, 0.7);
+    }
+
+    .btn-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 30px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 14px 32px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      box-shadow: 0 18px 40px rgba(31, 111, 235, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s;
+    }
+
+    .btn-main span {
+      font-size: 20px;
+      margin-top: -2px;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 26px 60px rgba(31, 111, 235, 0.6);
+      opacity: 0.96;
+      text-decoration: none;
+    }
+
+    /* Общие секции */
+
+    section {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .section-tag::before {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--accent-soft);
+    }
+
+    .section-lead {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 15px;
+      max-width: 680px;
+    }
+
+    /* Сетка карточек */
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      margin-top: 25px;
+    }
+
+    .card {
+      position: relative;
+      background: radial-gradient(circle at top left, #1f2937 0, #111827 55%);
+      color: var(--text);
+      padding: 26px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-subtle);
+      transition: 0.25s ease;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at top,
+        rgba(47, 129, 247, 0.22),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: 0.3s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      border-color: rgba(56, 139, 253, 0.5);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card b {
+      font-size: 15px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    /* Примеры */
+
+    .example-box {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .ex {
+      flex: 1 1 300px;
+      background: var(--card-soft);
+      color: var(--text);
+      padding: 20px 22px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-subtle);
+      font-size: 15px;
+    }
+
+    .ex b {
+      display: block;
+      margin-bottom: 6px;
+      color: #c9d1d9;
+    }
+
+    .ex + .ex {
+      /* легкое разделение пар */
+    }
+
+    i {
+      color: var(--muted);
+    }
+
+    /* Чек-листы */
+
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 18px;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 4px;
+      top: 0;
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    /* Маленькие элементы */
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #3fb950;
+    }
+
+    /* Табличный формат для "Разговорный vs деловой" */
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .two-col .ex {
+      min-height: 0;
+    }
+
+    /* Футер */
+
+    footer {
+      margin-top: 80px;
+      padding: 30px 20px 40px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, #020617, #000);
+    }
+
+    footer span {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding-top: 110px;
+        padding-bottom: 60px;
+      }
+
+      .example-box {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Навбар -->
+  <nav class="top-nav">
+    <div class="top-nav-inner">
+      <div class="brand">Культура речи</div>
+      <div class="nav-links">
+        <a href="#start">Введение</a>
+        <a href="#features">Особенности</a>
+        <a href="#types">Виды текстов</a>
+        <a href="#lexis">Лексика</a>
+        <a href="#examples">Примеры</a>
+        <a href="#emails">Эл. письма</a>
+        <a href="#test">Проверь себя</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Хедер -->
+  <header>
+    <div class="inner">
+      <div class="header-meta">
+        <span class="tag-pill">Официально-деловой стиль</span>
+        <span class="tag-pill">Практическое пособие</span>
+      </div>
+      <h1>Официально-деловой стиль речи</h1>
+      <p>Краткое и практичное руководство по языку документов, деловой переписки и официальных текстов.</p>
+      <a href="#start" class="btn-main">
+        <span>↓</span> Перейти к содержанию
+      </a>
+    </div>
+  </header>
+
+  <!-- Введение -->
+  <section id="start">
+    <div class="section-tag">Введение</div>
+    <h2>Что такое официально-деловой стиль</h2>
+    <p class="section-lead">
+      Это язык законов, приказов, служебных писем, договоров и отчётов. Он помогает фиксировать договорённости,
+      формулировать правила и вести деловую переписку без лишних эмоций и двусмысленностей.
+    </p>
+    <div class="card-grid">
+      <div class="card">
+        <b>Культура речи</b>
+        Умение говорить и писать так, чтобы вас правильно поняли: без ошибок, лишних эмоций и двусмысленности.
+      </div>
+      <div class="card">
+        <b>Зачем владеть стилем</b>
+        Официально-деловой стиль нужен для заявлений, резюме, отчётов, служебных записок и переписки с организациями.
+      </div>
+      <div class="card">
+        <b>Где используется</b>
+        Документы, письма, переговоры, инструкции, договоры, отчёты и всё, что связано с формальной коммуникацией.
+      </div>
+    </div>
+  </section>
+
+  <!-- Особенности -->
+  <section id="features">
+    <div class="section-tag">Основные свойства</div>
+    <h2>Особенности официально-делового стиля</h2>
+    <p class="section-lead">
+      Официальные тексты должны быть предельно ясными: каждое слово имеет значение, эмоции сведены к минимуму.
+    </p>
+    <div class="card-grid">
+      <div class="card">
+        <b>Точность и ясность</b>
+        Формулировки должны исключать двусмысленность: даты, суммы, сроки, обязанности — всё прописано чётко.
+      </div>
+      <div class="card">
+        <b>Отсутствие эмоциональности</b>
+        Оценочные слова («ужасно», «прекрасно», «обидно») неуместны. Нужен спокойный, нейтральный тон.
+      </div>
+      <div class="card">
+        <b>Устойчивые конструкции (клише)</b>
+        «Настоящим сообщаем…», «В соответствии с…», «Просим направить…» — эти формулы экономят время и упорядочивают текст.
+      </div>
+      <div class="card">
+        <b>Канцеляризмы</b>
+        Специальные официальные слова и выражения: «по причине», «ввиду», «принять меры», «подлежит исполнению».
+      </div>
+    </div>
+  </section>
+
+  <!-- Примеры употребления -->
+  <section id="examples">
+    <div class="section-tag">Примеры</div>
+    <h2>Как меняется звучание фразы</h2>
+    <p class="section-lead">
+      Одну и ту же мысль можно выразить по-разному. В деловом стиле фразы становятся короче, чётче и нейтральнее.
+    </p>
+    <p><i>«Официально-деловой стиль — язык документов и делового общения»</i></p>
+    <div class="example-box">
+      <div class="ex">
+        <b>Неправильно (разговорно):</b>
+        Я хочу, чтобы вы отправили мне всё сегодня, потому что это очень нужно.
+      </div>
+      <div class="ex">
+        <b>Правильно (деловой стиль):</b>
+        Просим направить материалы до конца рабочего дня.
+      </div>
+    </div>
+  </section>
+
+  <!-- Виды текстов -->
+  <section id="types">
+    <div class="section-tag">Типы текстов</div>
+    <h2>Виды официально-деловых текстов</h2>
+    <p class="section-lead">
+      Официальный стиль проявляется по-разному в зависимости от задачи: закон, письмо, договор или инструкция.
+    </p>
+    <div class="card-grid">
+      <div class="card">
+        <b>Документы</b>
+        Законы, постановления, приказы, положения — тексты, которые устанавливают правила и нормы.
+      </div>
+      <div class="card">
+        <b>Служебные письма</b>
+        Запросы, уведомления, объяснительные, официальные обращения между организациями и сотрудниками.
+      </div>
+      <div class="card">
+        <b>Договоры</b>
+        Фиксация прав и обязанностей сторон, условий сотрудничества, сроков и ответственности.
+      </div>
+      <div class="card">
+        <b>Справки и заявления</b>
+        Оформление различных процедур: приём на работу, предоставление отпуска, подтверждение фактов.
+      </div>
+      <div class="card">
+        <b>Инструкции</b>
+        Стандартизированные правила, регламенты, алгоритмы действий: «сначала сделайте это, затем то».
+      </div>
+    </div>
+  </section>
+
+  <!-- Структура документа -->
+  <section>
+    <div class="section-tag">Практика</div>
+    <h2>Как устроен деловой документ</h2>
+    <p class="section-lead">
+      Большинство официальных текстов подчиняются общей логике: кто кому пишет, по какому поводу и что нужно сделать.
+    </p>
+    <div class="card-grid">
+      <div class="card">
+        <b>Заголовок</b>
+        Кратко отражает суть документа: «Служебная записка», «Заявление», «Договор поставки».
+      </div>
+      <div class="card">
+        <b>Адресат</b>
+        Кому направлен документ: организация, подразделение, должность, ФИО.
+      </div>
+      <div class="card">
+        <b>Основной текст</b>
+        Цель обращения, факты, условия, предложения. Сначала — суть, потом подробности.
+      </div>
+      <div class="card">
+        <b>Заключение</b>
+        Итог и просьба: «Прошу...», «Просим...», «Предлагаем...».
+      </div>
+      <div class="card">
+        <b>Подпись</b>
+        Должность, ФИО, подпись, дата — всё, что даёт документу силу.
+      </div>
+    </div>
+  </section>
+
+  <!-- Лексические особенности -->
+  <section id="lexis">
+    <div class="section-tag">Лексика</div>
+    <h2>Лексические особенности</h2>
+    <p class="section-lead">
+      В официальных текстах важна не только грамматика, но и выбор слов: нейтральных, точных, стандартных.
+    </p>
+    <div class="card-grid">
+      <div class="card">
+        <b>Термины</b>
+        Используется точная профессиональная лексика: «контрагент», «исполнитель», «акт выполненных работ».
+      </div>
+      <div class="card">
+        <b>Клише</b>
+        Устойчивые формулы: «Настоящим сообщаем…», «В соответствии с…», «На основании…».
+      </div>
+      <div class="card">
+        <b>Отглагольные существительные</b>
+        «Оформление», «утверждение», «проведение», «заключение» — помогают выразить действие нейтрально.
+      </div>
+      <div class="card">
+        <b>Нейтральность</b>
+        Минимум эмоций, максимум конкретики: вместо «очень сложно» — «затруднительно выполнить в срок».
+      </div>
+    </div>
+  </section>
+
+  <!-- Грамматические особенности -->
+  <section>
+    <div class="section-tag">Грамматика</div>
+    <h2>Грамматические особенности</h2>
+    <p class="section-lead">
+      Предложения чаще всего прямые, логичные и связаны друг с другом по смыслу.
+    </p>
+    <div class="card-grid">
+      <div class="card">
+        <b>Прямой порядок слов</b>
+        Сначала подлежащее, затем сказуемое и дополнения: «Комиссия приняла решение...».
+      </div>
+      <div class="card">
+        <b>Инфинитивные конструкции</b>
+        «Предоставить», «утвердить», «обеспечить» — краткие и точные формулировки действий.
+      </div>
+      <div class="card">
+        <b>Пассивные формы</b>
+        «Решение было принято…», «договор заключён», «сроки согласованы» — внимание на результате.
+      </div>
+      <div class="card">
+        <b>Сложные предложения</b>
+        Используются логические связи: «в связи с тем что», «в целях», «в случае если».
+      </div>
+    </div>
+  </section>
+
+  <!-- Функции -->
+  <section>
+    <div class="section-tag">Назначение</div>
+    <h2>Функции официально-делового стиля</h2>
+    <p class="section-lead">
+      Официальные тексты не просто «что-то сообщают» — они управляют процессами, фиксируют и связывают людей.
+    </p>
+    <div class="card-grid">
+      <div class="card">
+        <b>Регулятивная</b>
+        Устанавливает правила, обязанности, порядок действий: законы, регламенты, инструкции.
+      </div>
+      <div class="card">
+        <b>Информативная</b>
+        Передаёт факты, решения, условия: отчёты, уведомления, служебные письма.
+      </div>
+      <div class="card">
+        <b>Коммуникативная</b>
+        Обеспечивает деловое общение между людьми и организациями на понятном всем языке.
+      </div>
+      <div class="card">
+        <b>Фиксирующая</b>
+        Документирует договорённости и события: «что», «когда», «кем» было сделано или согласовано.
+      </div>
+    </div>
+  </section>
+
+  <!-- Типичные клише -->
+  <section>
+    <div class="section-tag">Готовые формулы</div>
+    <h2>Типичные клише</h2>
+    <p class="section-lead">
+      Эти формулировки часто повторяются в документах. Зная их, гораздо проще писать официальные тексты.
+    </p>
+    <div class="card-grid">
+      <div class="card">«Просим направить…»</div>
+      <div class="card">«В целях обеспечения…»</div>
+      <div class="card">«На основании предоставленных данных…»</div>
+      <div class="card">«В связи с необходимостью…»</div>
+      <div class="card">«Настоящим подтверждаем получение…»</div>
+      <div class="card">«Прошу рассмотреть возможность…»</div>
+    </div>
+  </section>
+
+  <!-- Разговорный vs деловой -->
+  <section>
+    <div class="section-tag">Сравнение</div>
+    <h2>Разговорный vs деловой стиль</h2>
+    <p class="section-lead">
+      Одна и та же мысль звучит по-разному в неформальном и официальном общении. Важно уметь переключаться.
+    </p>
+    <div class="two-col">
+      <div class="ex">
+        <b>Разговорный:</b>
+        Привет! Скиньте, пожалуйста, отчёт, а то мне нужно срочно.
+      </div>
+      <div class="ex">
+        <b>Деловой:</b>
+        Просим направить отчёт до 14:00 в связи с подготовкой отчётности.
+      </div>
+
+      <div class="ex">
+        <b>Разговорный:</b>
+        Мы не успеваем, потому что у нас куча работы.
+      </div>
+      <div class="ex">
+        <b>Деловой:</b>
+        Сообщаем, что выполнение задачи задерживается по причине увеличения объёма работ.
+      </div>
+    </div>
+  </section>
+
+  <!-- Ошибки и исправление -->
+  <section>
+    <div class="section-tag">Типичные ошибки</div>
+    <h2>Ошибки и как их исправить</h2>
+    <p class="section-lead">
+      Часто ошибка не в орфографии, а в тоне и формулировке. Вот примеры мягкого и корректного официального языка.
+    </p>
+    <div class="example-box">
+      <div class="ex">
+        <b>Ошибка:</b>
+        Я очень прошу вас отправить документы сегодня, это важно!<br><br>
+        <b>Правильно:</b>
+        Просим направить документы до конца рабочего дня.
+      </div>
+
+      <div class="ex">
+        <b>Ошибка:</b>
+        Там что-то не работает.<br><br>
+        <b>Правильно:</b>
+        Зафиксирован технический сбой в модуле отчётности.
+      </div>
+
+      <div class="ex">
+        <b>Ошибка:</b>
+        Вы не отправили отчёт!<br><br>
+        <b>Правильно:</b>
+        Отчёт за указанный период не получен. Просим направить его повторно.
+      </div>
+    </div>
+  </section>
+
+  <!-- Как сделать текст официальным -->
+  <section>
+    <div class="section-tag">Алгоритм</div>
+    <h2>Как сделать текст более официальным</h2>
+    <p class="section-lead">
+      Если у вас есть «сырое» сообщение, по этим шагам его можно превратить в корректный деловой текст.
+    </p>
+    <ul class="checklist">
+      <li>Уберите эмоции и оценочные слова («очень», «ужасно», «обидно»).</li>
+      <li>Замените разговорные слова на нейтральные («скиньте» → «направьте», «куча» → «значительный объём»).</li>
+      <li>Чётко обозначьте цель: что вы просите, зачем это нужно, до какого срока.</li>
+      <li>Разбейте длинные фразы на короткие предложения.</li>
+      <li>Добавьте логические связи: «в связи с», «в целях», «на основании».</li>
+    </ul>
+  </section>
+
+  <!-- Канцеляризмы -->
+  <section>
+    <div class="section-tag">Мини-справочник</div>
+    <h2>Канцеляризмы и их значение</h2>
+    <p class="section-lead">
+      Многие официальные выражения можно перевести на «человеческий» язык. Понимание смысла помогает использовать их осознанно.
+    </p>
+    <div class="card-grid">
+      <div class="card">
+        <b>В соответствии с</b>
+        На основе правила, документа или договора.
+      </div>
+      <div class="card">
+        <b>Настоящим сообщаем</b>
+        Официально уведомляем о чём-либо.
+      </div>
+      <div class="card">
+        <b>Ввиду отсутствия</b>
+        Потому что чего-то нет.
+      </div>
+      <div class="card">
+        <b>Принять меры</b>
+        Сделать необходимые действия для решения проблемы.
+      </div>
+      <div class="card">
+        <b>По причине</b>
+        Из-за чего-то, в связи с чем-то.
+      </div>
+    </div>
+  </section>
+
+  <!-- Электронные письма -->
+  <section id="emails">
+    <div class="section-tag">Цифровая среда</div>
+    <h2>Официальный стиль в электронных письмах</h2>
+    <p class="section-lead">
+      Даже в письмах и мессенджерах деловой тон остаётся нейтральным и уважительным.
+    </p>
+    <div class="card-grid">
+      <div class="card">
+        <b>Тема письма</b>
+        Кратко и по делу: «Запрос документов», «Отчёт за апрель», «Согласование графика».
+      </div>
+      <div class="card">
+        <b>Обращение</b>
+        «Добрый день, Иван Иванович!» — без фамильярностей и уменьшительно-ласкательных форм.
+      </div>
+      <div class="card">
+        <b>Структура</b>
+        1) цель письма; 2) детали; 3) просьба или итог. Без лишних отступлений.
+      </div>
+      <div class="card">
+        <b>Завершение</b>
+        «С уважением, …», «Спасибо за оперативный ответ», «Готовы ответить на вопросы».
+      </div>
+    </div>
+  </section>
+
+  <!-- Шаблоны формулировок -->
+  <section>
+    <div class="section-tag">Шпаргалка</div>
+    <h2>Готовые шаблоны формулировок</h2>
+    <p class="section-lead">
+      Несколько универсальных формулировок, которые можно адаптировать под свои задачи.
+    </p>
+    <div class="card-grid">
+      <div class="card">«Прошу предоставить информацию о…»</div>
+      <div class="card">«Просим рассмотреть возможность…»</div>
+      <div class="card">«В целях организации работы…»</div>
+      <div class="card">«В случае возникновения вопросов обращайтесь…»</div>
+      <div class="card">«Настоящим подтверждаем получение…»</div>
+      <div class="card">«Просим уведомить о принятом решении до…»</div>
+    </div>
+  </section>
+
+  <!-- Примеры писем -->
+  <section>
+    <div class="section-tag">Практика</div>
+    <h2>Примеры официальных писем</h2>
+    <p class="section-lead">
+      Короткие шаблоны, на основе которых можно составить свои письма.
+    </p>
+    <div class="example-box">
+      <div class="ex">
+        <b>Запрос информации:</b><br>
+        «В соответствии с договором №14 от 12.03.2024 просим направить сведения о выполненных работах за апрель 2024 года».
+      </div>
+
+      <div class="ex">
+        <b>Уведомление:</b><br>
+        «Настоящим уведомляем, что срок подачи отчёта продлён до 15 мая 2024 года».
+      </div>
+
+      <div class="ex">
+        <b>Пояснительная записка:</b><br>
+        «В связи с техническим сбоем отчёт был отправлен с задержкой. Работа восстановлена 11.06.2024».
+      </div>
+    </div>
+  </section>
+
+  <!-- Мини-тест -->
+  <section id="test">
+    <div class="section-tag">Самопроверка</div>
+    <h2>Проверь себя</h2>
+    <p class="section-lead">
+      Какой вариант относится к официально-деловому стилю? Попробуйте выбрать, а затем объясните, почему.
+    </p>
+    <ul class="checklist">
+      <li>«Ну вы там разберитесь как-нибудь, ладно?»</li>
+      <li><b>«Просим предоставить уточнённые данные до 12:00»</b></li>
+    </ul>
+    <div class="pill">
+      <span class="pill-dot"></span> Подсказка: деловой стиль всегда конкретен и нейтрален.
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer>
+    Этот материал можно использовать как конспект по теме
+    <span>«Официально-деловой стиль речи»</span> и шпаргалку для деловой переписки.
+  </footer>
+
+</body>
+</html>
